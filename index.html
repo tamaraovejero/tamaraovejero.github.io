@@ -35,6 +35,12 @@ img{display:block;max-width:100%}
 .bar{transition:color .3s}
 .bar.on-light{color:#141414;text-shadow:none}
 .bar .id small{font:inherit}
+/* Cursor: círculo violeta (solo en compu con mouse) */
+.cur{position:fixed;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:99;
+  transform:translate(-50%,-50%);opacity:0;transition:width .25s,height .25s,opacity .25s}
+.cur.on{opacity:1}
+.cur.big{width:46px;height:46px;opacity:.8}
+@media (hover:hover) and (pointer:fine){html.has-cur,html.has-cur *{cursor:none!important}}
 /* Celular */
 @media (max-width:700px){
   .bar{padding-bottom:12px;transition:color .3s,background .3s}
@@ -239,6 +245,14 @@ function route(){
 $("#copy").addEventListener("click",()=>{const b=$("#copy"),t=$("#mail").textContent.trim();
   const sel=()=>{const r=document.createRange();r.selectNodeContents($("#mail"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Seleccionado"};
   try{navigator.clipboard.writeText(t).then(()=>{b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar mail",1800)},sel)}catch(e){sel()}});
+/* Cursor violeta */
+if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+  const c=document.createElement("div");c.className="cur";document.body.appendChild(c);
+  document.documentElement.classList.add("has-cur");
+  addEventListener("mousemove",e=>{c.style.left=e.clientX+"px";c.style.top=e.clientY+"px";c.classList.add("on")},{passive:true});
+  addEventListener("mouseover",e=>c.classList.toggle("big",!!e.target.closest("a,button,summary")));
+  document.addEventListener("mouseleave",()=>c.classList.remove("on"));
+}
 /* Si la portada es clara, poner HERO_CLARA=true: el menú se vuelve negro sobre ella */
 const HERO_CLARA=false;
 const bar=$(".bar"),hero=$(".hero");
