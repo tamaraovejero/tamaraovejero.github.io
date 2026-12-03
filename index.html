@@ -42,6 +42,7 @@ img{display:block;max-width:100%}
   .bar nav{font-size:16px;gap:1rem}
   .bar .id{font-size:12px}
   .bar .id small{display:none}
+  .hero-img img{object-position:100% 0}
   .hero-txt h1 br{display:none}
   .hero-txt h1{font-size:1.55rem;line-height:1.12}
   .cols{grid-template-columns:1fr 1fr}
@@ -149,7 +150,7 @@ footer{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between
 
 <main id="home">
   <section class="hero" id="inicio">
-    <div class="hero-img"><img src="img/portada-web.jpg" alt="" fetchpriority="high"></div>
+    <div class="hero-img"><picture><source media="(max-width:700px)" srcset="img/portada-celu.jpg"><img src="img/portada-web.jpg" alt="" fetchpriority="high"></picture></div>
     <div class="hero-txt g">
       <p class="based mono">Based in Buenos Aires</p>
       <h1>Crear como forma de detener el tiempo. <br>Que el color encuentre su lugar y que <br>las ideas construyan su propio lenguaje.</h1>
