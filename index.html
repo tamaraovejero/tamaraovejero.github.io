@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>img{max-width:100%}[hidden]{display:none!important}body{margin:0}</style>
+<title>Porfolio · Diseño Gráfico</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: oscuro de una sola tinta — portada con imagen a pantalla completa, tira de imágenes en movimiento, categorías en acordeón con líneas finas */
+:root{
+  --bg:#141414; --fg:#F6F6F6; --muted:#5C5C5C; --soft:#9A9A9A; --line:#3A3A3A; --accent:#605BE5; --ph:rgba(96,91,229,.35);
+  --f-sans:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-sans);font-size:17px;line-height:1.45;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.g{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.06em}
+.ph{background:var(--ph);border-radius:2px;box-shadow:0 0 0 2px var(--ph)}
+
+/* Barra fija */
+.bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;
+  padding-top:14px;pointer-events:none;mix-blend-mode:difference;color:#fff}
+.bar>*{pointer-events:auto}
+.bar nav{display:flex;gap:clamp(1rem,2.4vw,2rem);font-weight:500;font-size:18px}
+.bar nav a{position:relative}
+.bar nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:1.5px;background:currentColor;transition:right .25s}
+.bar nav a:hover::after{right:0}
+.bar .id{text-align:right;font-family:var(--f-mono);font-weight:500;font-size:14px;line-height:1.35;letter-spacing:.07em;text-transform:uppercase}
+
+/* Portada */
+.hero{position:relative;min-height:min(100svh,900px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-img{position:absolute;inset:0;z-index:-1}
+.hero-img img,.hero-img .fake{width:100%;height:100%;object-fit:cover;display:block}
+.hero-img .fake{background:
+   radial-gradient(60% 70% at 70% 35%,#3b3a6b 0%,transparent 60%),
+   radial-gradient(50% 60% at 20% 80%,#5a2a24 0%,transparent 60%),
+   linear-gradient(160deg,#2a2a2a,#151515)}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,.05) 55%)}
+.hero-note{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:12px;color:var(--soft);text-align:center}
+.hero-txt{padding-block:0 clamp(2.2rem,5vw,3.6rem);max-width:1180px}
+.hero-txt .based{font-size:clamp(15px,1.4vw,20px);margin:0 0 .8rem}
+.hero-txt h1{margin:0;font-weight:500;font-size:clamp(2.1rem,4.6vw,4.4rem);line-height:.98;letter-spacing:-.015em;text-wrap:balance;max-width:22ch}
+
+/* Tira de imágenes */
+.strip{padding-block:clamp(2.4rem,5vw,3.5rem) 0;overflow:hidden}
+.track{display:flex;gap:clamp(24px,5vw,80px);width:max-content;animation:roll 55s linear infinite}
+.strip:hover .track{animation-play-state:paused}
+@keyframes roll{to{transform:translateX(-50%)}}
+.tile{width:clamp(150px,16vw,240px);aspect-ratio:4/5;flex:none;overflow:hidden;background:#222;display:block}
+.tile img,.tile .fake{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.tile:hover img,.tile:hover .fake{transform:scale(1.05)}
+.fake{display:grid;place-items:end start;padding:10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+
+/* Categorías */
+.works{max-width:1280px;margin:0 auto;padding-block:clamp(2rem,5vw,3.5rem) clamp(4rem,9vw,7rem)}
+.cat{border-bottom:1px solid var(--line)}
+.cat summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  font-weight:500;text-transform:uppercase;font-size:clamp(2.2rem,5.6vw,4.6rem);line-height:1.08;letter-spacing:-.02em;color:var(--muted);padding-block:.12em .08em;transition:color .25s}
+.cat summary::-webkit-details-marker{display:none}
+.cat summary:hover,.cat[open] summary{color:var(--fg)}
+.cat summary small{font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;color:var(--soft);font-weight:400}
+.cat ul{list-style:none;margin:0;padding:0 0 1.4rem}
+.cat li a{display:grid;grid-template-columns:1fr auto auto;gap:1.2rem;align-items:center;padding-block:.65rem;border-top:1px solid #262626;font-size:clamp(1.1rem,2vw,1.5rem);transition:padding .25s,color .25s}
+.cat li a:hover{padding-left:.6rem;color:#fff}
+.cat li a span{font-family:var(--f-mono);font-size:13px;color:var(--soft);letter-spacing:.05em}
+.cat li a i{font-style:normal;color:var(--soft);transition:transform .25s}
+.cat li a:hover i{transform:translateX(4px);color:var(--fg)}
+
+/* Sobre mí */
+.about{max-width:1280px;margin:0 auto;padding-block:clamp(3rem,7vw,6rem);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1.5rem,4vw,3rem)}
+.about .lbl{grid-column:1 / span 3;color:var(--soft);font-size:14px;margin:0}
+.about .body{grid-column:4 / span 9;min-width:0}
+.about .lead{font-size:clamp(1.6rem,3.2vw,2.8rem);line-height:1.08;letter-spacing:-.01em;font-weight:500;margin:0 0 1.6rem;text-wrap:balance}
+.about p{max-width:62ch;color:#CFCFCF;margin:0 0 1rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1.6rem;margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1.4rem}
+.cols h3{margin:0 0 .7rem;font-size:13px;color:var(--soft);font-weight:400}
+.cols ul{list-style:none;margin:0;padding:0;display:grid;gap:.2rem;font-size:1.15rem}
+@media (max-width:800px){.about .lbl,.about .body{grid-column:1 / -1}}
+
+/* Contacto */
+.contact{max-width:1280px;margin:0 auto;padding-block:clamp(3rem,7vw,6rem) clamp(2rem,4vw,3rem);border-top:1px solid var(--line)}
+.contact .lbl{color:var(--soft);font-size:14px;margin:0 0 1.2rem}
+.contact .mail{display:block;font-weight:500;font-size:clamp(2rem,6.4vw,5.6rem);line-height:1;letter-spacing:-.025em;word-break:break-all;user-select:all}
+.row{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;align-items:center;margin-top:1.8rem}
+.btn{font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;background:var(--accent);color:#fff;border:0;padding:.65rem 1.1rem}
+.btn:hover{background:#7570ff}
+.row a{font-size:1.2rem;font-weight:500}
+.row a:hover{color:var(--accent)}
+footer{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-block:1.4rem 2rem;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+
+/* Página de proyecto */
+#project{padding-top:clamp(5.5rem,10vw,8rem)}
+.p-wrap{max-width:1280px;margin:0 auto}
+.p-back{font-size:13px;color:var(--soft)} .p-back:hover{color:var(--fg)}
+.p-title{font-weight:500;text-transform:uppercase;font-size:clamp(2.8rem,8vw,7rem);line-height:.95;letter-spacing:-.025em;margin:1.4rem 0 1.6rem;text-wrap:balance}
+.p-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:1.2rem;border-top:1px solid var(--line);padding-top:1rem;margin-bottom:2.2rem}
+.p-meta dt{font-size:12px;color:var(--soft);margin-bottom:.3rem} .p-meta dd{margin:0}
+.p-text{max-width:62ch;color:#CFCFCF;margin-bottom:2.6rem}
+.p-text p{margin:0 0 1rem}
+.p-gal{display:grid;gap:clamp(12px,2vw,24px);grid-template-columns:1fr 1fr}
+.p-gal .im{aspect-ratio:4/5;overflow:hidden;background:#222;max-width:100%}
+.p-gal .im.wide{grid-column:1 / -1;aspect-ratio:16/9}
+.p-gal .im img,.p-gal .im .fake{width:100%;height:100%;object-fit:cover}
+@media (max-width:600px){.p-gal{grid-template-columns:1fr}}
+.p-next{display:block;border-top:1px solid var(--line);margin-top:clamp(3rem,6vw,5rem);padding-block:1.6rem 3rem}
+.p-next small{font-size:13px;color:var(--soft)}
+.p-next strong{display:block;font-weight:500;text-transform:uppercase;font-size:clamp(2.2rem,6vw,5rem);line-height:1;color:var(--muted);transition:color .25s}
+.p-next:hover strong{color:var(--fg)}
+</style>
+</head>
+<body>
+
+<div class="bar g">
+  <nav aria-label="Secciones"><a href="#works">works</a><a href="#about">about</a><a href="#contact">contact</a></nav>
+  <a class="id" href="#inicio"><span class="ph">Tu Nombre</span><br>Diseñadora gráfica</a>
+</div>
+
+<main id="home">
+  <section class="hero" id="inicio">
+    <div class="hero-img"><div class="fake"></div><span class="hero-note mono">acá va tu imagen de portada</span></div>
+    <div class="hero-txt g">
+      <p class="based mono">Basada en <span class="ph">Buenos Aires</span></p>
+      <h1><span class="ph">Tu frase: qué te mueve cuando diseñás, en dos o tres líneas que suenen a vos.</span></h1>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="strip" aria-label="Trabajos destacados"><div class="track" id="track"></div></div>
+    <div class="works g" id="cats"></div>
+  </section>
+
+  <section class="about g" id="about">
+    <p class="lbl mono">Sobre mí</p>
+    <div class="body">
+      <p class="lead"><span class="ph">Soy diseñadora gráfica y trabajo en branding, editorial y redes para marcas que quieren verse como lo que son.</span></p>
+      <p><span class="ph">Contá acá dónde estudiaste, desde cuándo trabajás, con qué tipo de clientes y cómo es tu forma de trabajar. Dos párrafos cortos alcanzan.</span></p>
+      <div class="cols">
+        <div><h3 class="mono">Servicios</h3><ul><li>Branding</li><li>Identidad visual</li><li>Editorial</li><li>Packaging</li><li>Redes sociales</li></ul></div>
+        <div><h3 class="mono">Herramientas</h3><ul><li>Illustrator</li><li>Photoshop</li><li>InDesign</li><li>Figma</li></ul></div>
+        <div><h3 class="mono">Formación</h3><ul><li><span class="ph">Tu carrera, institución</span></li><li><span class="ph">Cursos</span></li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact g" id="contact">
+    <p class="lbl mono">Escribime</p>
+    <span class="mail" id="mail"><span class="ph">hola@tunombre.com</span></span>
+    <div class="row">
+      <button class="btn" id="copy" type="button">Copiar mail</button>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener"><span class="ph">Instagram</span> ↗</a>
+      <a href="https://www.behance.net/" target="_blank" rel="noopener"><span class="ph">Behance</span> ↗</a>
+      <a href="https://www.linkedin.com/" target="_blank" rel="noopener"><span class="ph">LinkedIn</span> ↗</a>
+    </div>
+  </section>
+  <footer class="g mono"><span>© 2026 <span class="ph">Tu Nombre</span></span><span>Lo resaltado en violeta se reemplaza con tu contenido</span></footer>
+</main>
+
+<main id="project" class="g" hidden></main>
+
+<script>
+(function(){
+/* Tus proyectos van acá. "img" y "gal" se completan con tus imágenes. */
+const P=[
+ {id:"proyecto-1",t:"Proyecto uno",cat:"Branding",y:2025,cli:"Cliente",rol:"Identidad visual",c:["#2E6FD8","#F2C230"]},
+ {id:"proyecto-2",t:"Proyecto dos",cat:"Branding",y:2025,cli:"Cliente",rol:"Logo y papelería",c:["#E0483A","#F4E9D8"]},
+ {id:"proyecto-3",t:"Proyecto tres",cat:"Branding",y:2024,cli:"Cliente",rol:"Packaging",c:["#1E8A5C","#F6D6E4"]},
+ {id:"proyecto-4",t:"Proyecto cuatro",cat:"Editorial",y:2024,cli:"Cliente",rol:"Diseño editorial",c:["#D9D4C7","#222222"]},
+ {id:"proyecto-5",t:"Proyecto cinco",cat:"Editorial",y:2023,cli:"Proyecto personal",rol:"Fanzine",c:["#F06BAA","#2B2B8C"]},
+ {id:"proyecto-6",t:"Proyecto seis",cat:"Redes sociales",y:2025,cli:"Cliente",rol:"Contenido y dirección de arte",c:["#4AB3C9","#F5F0E6"]},
+ {id:"proyecto-7",t:"Proyecto siete",cat:"Redes sociales",y:2024,cli:"Cliente",rol:"Piezas para Instagram",c:["#8C3B2E","#E9B872"]}
+];
+const $=s=>document.querySelector(s);
+const img=(p,k,label)=>`<div class="fake" style="background:linear-gradient(${135+k*40}deg,${p.c[k%2]},${p.c[(k+1)%2]})">${label||p.t}</div>`;
+
+/* Tira en movimiento (se duplica para que el loop no corte) */
+const tiles=P.map(p=>`<a class="tile" href="#p-${p.id}" aria-label="${p.t}">${img(p,0)}</a>`).join("");
+$("#track").innerHTML=tiles+tiles.replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ');
+
+/* Categorías */
+const cats=[...new Set(P.map(p=>p.cat))];
+$("#cats").innerHTML=cats.map(c=>{const l=P.filter(p=>p.cat===c);
+  return `<details class="cat"><summary>${c}<small>${String(l.length).padStart(2,"0")}</small></summary><ul>${
+    l.map(p=>`<li><a href="#p-${p.id}">${p.t}<span>${p.y}</span><i>→</i></a></li>`).join("")}</ul></details>`}).join("");
+
+function renderProject(p){
+  const i=P.indexOf(p),nx=P[(i+1)%P.length];
+  $("#project").innerHTML=`<div class="p-wrap">
+    <a class="p-back mono" href="#works">← works</a>
+    <h1 class="p-title">${p.t}</h1>
+    <dl class="p-meta mono"><div><dt>Cliente</dt><dd>${p.cli}</dd></div><div><dt>Año</dt><dd>${p.y}</dd></div><div><dt>Categoría</dt><dd>${p.cat}</dd></div><div><dt>Rol</dt><dd>${p.rol}</dd></div></dl>
+    <div class="p-text"><p><span class="ph">Contá en dos o tres líneas cuál era el desafío, qué propusiste y cómo quedó.</span></p></div>
+    <div class="p-gal"><div class="im wide">${img(p,0,"imagen principal")}</div><div class="im">${img(p,1,"imagen 2")}</div><div class="im">${img(p,2,"imagen 3")}</div><div class="im wide">${img(p,3,"imagen 4")}</div></div>
+    <a class="p-next" href="#p-${nx.id}"><small class="mono">Siguiente →</small><strong>${nx.t}</strong></a></div>`;
+}
+function route(){
+  const h=location.hash.slice(1),p=h.startsWith("p-")&&P.find(x=>x.id===h.slice(2));
+  if(p){$("#home").hidden=true;$("#project").hidden=false;renderProject(p);scrollTo(0,0);document.title=p.t+" · Porfolio";return}
+  const was=!$("#project").hidden;$("#home").hidden=false;$("#project").hidden=true;document.title="Porfolio · Diseño Gráfico";
+  const el=h&&document.getElementById(h);
+  if(el)(was?requestAnimationFrame(()=>el.scrollIntoView()):el.scrollIntoView());
+  if(h==="works"){const d=document.querySelector(".cat");if(d)d.open=true}
+}
+$("#copy").addEventListener("click",()=>{const b=$("#copy"),t=$("#mail").textContent.trim();
+  const sel=()=>{const r=document.createRange();r.selectNodeContents($("#mail"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Seleccionado"};
+  try{navigator.clipboard.writeText(t).then(()=>{b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar mail",1800)},sel)}catch(e){sel()}});
+addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>
