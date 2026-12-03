@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>img{max-width:100%}[hidden]{display:none!important}body{margin:0}</style>
-<title>Porfolio · Diseño Gráfico</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<style>[hidden]{display:none!important}body{margin:0}</style>
+<title>Tamara Ovejero · Diseño Gráfico</title>
+<meta name="description" content="Porfolio de Tamara Ovejero, diseñadora gráfica en Buenos Aires. Branding, editorial y narrativa visual.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: oscuro de una sola tinta — portada con imagen a pantalla completa, tira de imágenes en movimiento, categorías en acordeón con líneas finas */
+/* Layout: oscuro de una sola tinta — portada con imagen a pantalla completa, tira de carátulas en movimiento, categorías en acordeón con líneas finas */
 :root{
-  --bg:#141414; --fg:#F6F6F6; --muted:#5C5C5C; --soft:#9A9A9A; --line:#3A3A3A; --accent:#605BE5; --ph:rgba(96,91,229,.35);
+  --bg:#141414; --fg:#F6F6F6; --muted:#5C5C5C; --soft:#9A9A9A; --line:#3A3A3A; --accent:#605BE5;
   --f-sans:"Inter Tight","Helvetica Neue",Arial,sans-serif;
   --f-mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
   color-scheme:dark;
@@ -23,15 +23,17 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--fg);font-family:var(--f-sans);font-size:17px;line-height:1.45;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .g{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .mono{font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.06em}
-.ph{background:var(--ph);border-radius:2px;box-shadow:0 0 0 2px var(--ph)}
 
 /* Barra fija */
 .bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;
-  padding-top:14px;pointer-events:none;mix-blend-mode:difference;color:#fff}
+  padding-top:14px;pointer-events:none;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .bar>*{pointer-events:auto}
+.bar{transition:color .3s}
+.bar.on-light{color:#141414;text-shadow:none}
 .bar nav{display:flex;gap:clamp(1rem,2.4vw,2rem);font-weight:500;font-size:18px}
 .bar nav a{position:relative}
 .bar nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:1.5px;background:currentColor;transition:right .25s}
@@ -39,41 +41,42 @@ a{color:inherit;text-decoration:none}
 .bar .id{text-align:right;font-family:var(--f-mono);font-weight:500;font-size:14px;line-height:1.35;letter-spacing:.07em;text-transform:uppercase}
 
 /* Portada */
-.hero{position:relative;min-height:min(100svh,900px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
-.hero-img{position:absolute;inset:0;z-index:-1}
-.hero-img img,.hero-img .fake{width:100%;height:100%;object-fit:cover;display:block}
-.hero-img .fake{background:
-   radial-gradient(60% 70% at 70% 35%,#3b3a6b 0%,transparent 60%),
-   radial-gradient(50% 60% at 20% 80%,#5a2a24 0%,transparent 60%),
-   linear-gradient(160deg,#2a2a2a,#151515)}
-.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,.05) 55%)}
-.hero-note{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:12px;color:var(--soft);text-align:center}
+.hero{position:relative;min-height:min(100svh,920px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-img{position:absolute;inset:0;z-index:-1;background:#222}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-img{background:#B53221}
+.hero-img img{object-position:80% 50%}
+.hero-txt{color:#fff}
 .hero-txt{padding-block:0 clamp(2.2rem,5vw,3.6rem);max-width:1180px}
 .hero-txt .based{font-size:clamp(15px,1.4vw,20px);margin:0 0 .8rem}
-.hero-txt h1{margin:0;font-weight:500;font-size:clamp(2.1rem,4.6vw,4.4rem);line-height:.98;letter-spacing:-.015em;text-wrap:balance;max-width:22ch}
+.hero-txt h1{margin:0;font-weight:500;font-size:clamp(1.6rem,3.5vw,3.3rem);line-height:1.04;letter-spacing:-.015em}
 
-/* Tira de imágenes */
+/* Tira de carátulas */
 .strip{padding-block:clamp(2.4rem,5vw,3.5rem) 0;overflow:hidden}
-.track{display:flex;gap:clamp(24px,5vw,80px);width:max-content;animation:roll 55s linear infinite}
+.track{display:flex;gap:clamp(24px,5vw,80px);width:max-content;animation:roll 50s linear infinite}
 .strip:hover .track{animation-play-state:paused}
 @keyframes roll{to{transform:translateX(-50%)}}
-.tile{width:clamp(150px,16vw,240px);aspect-ratio:4/5;flex:none;overflow:hidden;background:#222;display:block}
-.tile img,.tile .fake{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.tile:hover img,.tile:hover .fake{transform:scale(1.05)}
-.fake{display:grid;place-items:end start;padding:10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.tile{width:clamp(160px,17vw,250px);flex:none;display:grid;gap:.55rem}
+.tile .im{aspect-ratio:4/5;overflow:hidden;background:#222}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tile:hover img{transform:scale(1.05)}
+.tile span{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);transition:color .25s}
+.tile:hover span{color:var(--fg)}
 
 /* Categorías */
 .works{max-width:1280px;margin:0 auto;padding-block:clamp(2rem,5vw,3.5rem) clamp(4rem,9vw,7rem)}
 .cat{border-bottom:1px solid var(--line)}
 .cat summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
-  font-weight:500;text-transform:uppercase;font-size:clamp(2.2rem,5.6vw,4.6rem);line-height:1.08;letter-spacing:-.02em;color:var(--muted);padding-block:.12em .08em;transition:color .25s}
+  font-weight:500;text-transform:uppercase;font-size:clamp(2.1rem,5.6vw,4.6rem);line-height:1.08;letter-spacing:-.02em;color:var(--muted);padding-block:.12em .08em;transition:color .25s}
 .cat summary::-webkit-details-marker{display:none}
 .cat summary:hover,.cat[open] summary{color:var(--fg)}
 .cat summary small{font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;color:var(--soft);font-weight:400}
 .cat ul{list-style:none;margin:0;padding:0 0 1.4rem}
-.cat li a{display:grid;grid-template-columns:1fr auto auto;gap:1.2rem;align-items:center;padding-block:.65rem;border-top:1px solid #262626;font-size:clamp(1.1rem,2vw,1.5rem);transition:padding .25s,color .25s}
-.cat li a:hover{padding-left:.6rem;color:#fff}
-.cat li a span{font-family:var(--f-mono);font-size:13px;color:var(--soft);letter-spacing:.05em}
+.cat li a{display:grid;grid-template-columns:72px 1fr auto;gap:1.2rem;align-items:center;padding-block:.7rem;border-top:1px solid #262626;font-size:clamp(1.1rem,2vw,1.5rem);transition:padding .25s,color .25s}
+.cat li a:hover{padding-left:.6rem}
+.cat li img{width:72px;height:56px;object-fit:cover;opacity:.75;transition:opacity .25s}
+.cat li a:hover img{opacity:1}
+.cat li a small{display:block;font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;color:var(--soft);text-transform:uppercase;margin-top:.15rem}
 .cat li a i{font-style:normal;color:var(--soft);transition:transform .25s}
 .cat li a:hover i{transform:translateX(4px);color:var(--fg)}
 
@@ -81,8 +84,8 @@ a{color:inherit;text-decoration:none}
 .about{max-width:1280px;margin:0 auto;padding-block:clamp(3rem,7vw,6rem);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1.5rem,4vw,3rem)}
 .about .lbl{grid-column:1 / span 3;color:var(--soft);font-size:14px;margin:0}
 .about .body{grid-column:4 / span 9;min-width:0}
-.about .lead{font-size:clamp(1.6rem,3.2vw,2.8rem);line-height:1.08;letter-spacing:-.01em;font-weight:500;margin:0 0 1.6rem;text-wrap:balance}
-.about p{max-width:62ch;color:#CFCFCF;margin:0 0 1rem}
+.about .lead{font-size:clamp(1.8rem,3.6vw,3.2rem);line-height:1.05;letter-spacing:-.015em;font-weight:600;color:var(--fg);margin:0 0 1.4rem;text-wrap:balance}
+.about p{max-width:60ch;color:#CFCFCF;margin:0 0 1rem;font-size:16px;line-height:1.6}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1.6rem;margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1.4rem}
 .cols h3{margin:0 0 .7rem;font-size:13px;color:var(--soft);font-weight:400}
 .cols ul{list-style:none;margin:0;padding:0;display:grid;gap:.2rem;font-size:1.15rem}
@@ -91,7 +94,7 @@ a{color:inherit;text-decoration:none}
 /* Contacto */
 .contact{max-width:1280px;margin:0 auto;padding-block:clamp(3rem,7vw,6rem) clamp(2rem,4vw,3rem);border-top:1px solid var(--line)}
 .contact .lbl{color:var(--soft);font-size:14px;margin:0 0 1.2rem}
-.contact .mail{display:block;font-weight:500;font-size:clamp(2rem,6.4vw,5.6rem);line-height:1;letter-spacing:-.025em;word-break:break-all;user-select:all}
+.contact .mail{display:block;font-weight:500;font-size:clamp(1.7rem,6vw,5.2rem);line-height:1;letter-spacing:-.025em;word-break:break-all;user-select:all}
 .row{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;align-items:center;margin-top:1.8rem}
 .btn{font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;background:var(--accent);color:#fff;border:0;padding:.65rem 1.1rem}
 .btn:hover{background:#7570ff}
@@ -103,15 +106,16 @@ footer{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between
 #project{padding-top:clamp(5.5rem,10vw,8rem)}
 .p-wrap{max-width:1280px;margin:0 auto}
 .p-back{font-size:13px;color:var(--soft)} .p-back:hover{color:var(--fg)}
-.p-title{font-weight:500;text-transform:uppercase;font-size:clamp(2.8rem,8vw,7rem);line-height:.95;letter-spacing:-.025em;margin:1.4rem 0 1.6rem;text-wrap:balance}
-.p-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:1.2rem;border-top:1px solid var(--line);padding-top:1rem;margin-bottom:2.2rem}
+.p-head{display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem;align-items:end;margin:1.4rem 0 2.2rem}
+.p-title{grid-column:1 / span 7;font-weight:500;text-transform:uppercase;font-size:clamp(2.8rem,8vw,7rem);line-height:.92;letter-spacing:-.025em;margin:0;text-wrap:balance;min-width:0}
+.p-head .p-text{grid-column:8 / span 5;color:#CFCFCF;margin:0;min-width:0}
+.p-meta{display:flex;flex-wrap:wrap;gap:1rem 3rem;border-top:1px solid var(--line);padding-top:1rem;margin:0 0 2.2rem}
 .p-meta dt{font-size:12px;color:var(--soft);margin-bottom:.3rem} .p-meta dd{margin:0}
-.p-text{max-width:62ch;color:#CFCFCF;margin-bottom:2.6rem}
-.p-text p{margin:0 0 1rem}
-.p-gal{display:grid;gap:clamp(12px,2vw,24px);grid-template-columns:1fr 1fr}
-.p-gal .im{aspect-ratio:4/5;overflow:hidden;background:#222;max-width:100%}
-.p-gal .im.wide{grid-column:1 / -1;aspect-ratio:16/9}
-.p-gal .im img,.p-gal .im .fake{width:100%;height:100%;object-fit:cover}
+@media (max-width:820px){.p-title,.p-head .p-text{grid-column:1 / -1}}
+.p-gal{display:grid;gap:clamp(12px,2vw,24px);grid-template-columns:1fr 1fr;align-items:start}
+.p-gal figure{margin:0;background:#1c1c1c}
+.p-gal figure.w{grid-column:1 / -1}
+.p-gal img{width:100%;height:auto}
 @media (max-width:600px){.p-gal{grid-template-columns:1fr}}
 .p-next{display:block;border-top:1px solid var(--line);margin-top:clamp(3rem,6vw,5rem);padding-block:1.6rem 3rem}
 .p-next small{font-size:13px;color:var(--soft)}
@@ -123,90 +127,93 @@ footer{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between
 
 <div class="bar g">
   <nav aria-label="Secciones"><a href="#works">works</a><a href="#about">about</a><a href="#contact">contact</a></nav>
-  <a class="id" href="#inicio"><span class="ph">Tu Nombre</span><br>Diseñadora gráfica</a>
+  <a class="id" href="#inicio">Tamara Ovejero<br>Diseñadora gráfica</a>
 </div>
 
 <main id="home">
   <section class="hero" id="inicio">
-    <div class="hero-img"><div class="fake"></div><span class="hero-note mono">acá va tu imagen de portada</span></div>
+    <div class="hero-img"><img src="img/portada-web.jpg" alt="" fetchpriority="high"></div>
     <div class="hero-txt g">
-      <p class="based mono">Basada en <span class="ph">Buenos Aires</span></p>
-      <h1><span class="ph">Tu frase: qué te mueve cuando diseñás, en dos o tres líneas que suenen a vos.</span></h1>
+      <p class="based mono">Based in Buenos Aires</p>
+      <h1>Crear como forma de detener el tiempo.<br>Que el color encuentre su lugar y que<br>las ideas construyan su propio lenguaje.</h1>
     </div>
   </section>
 
   <section id="works">
-    <div class="strip" aria-label="Trabajos destacados"><div class="track" id="track"></div></div>
+    <div class="strip" aria-label="Trabajos"><div class="track" id="track"></div></div>
     <div class="works g" id="cats"></div>
   </section>
 
   <section class="about g" id="about">
     <p class="lbl mono">Sobre mí</p>
     <div class="body">
-      <p class="lead"><span class="ph">Soy diseñadora gráfica y trabajo en branding, editorial y redes para marcas que quieren verse como lo que son.</span></p>
-      <p><span class="ph">Contá acá dónde estudiaste, desde cuándo trabajás, con qué tipo de clientes y cómo es tu forma de trabajar. Dos párrafos cortos alcanzan.</span></p>
+      <p class="lead">Soy Tamara. Argentina.</p>
+      <p>Estudiante de Diseño Gráfico en FADU, Universidad de Buenos Aires. Actualmente formo parte del área de comunicación y diseño de una desarrolladora inmobiliaria, donde vinculo el pensamiento creativo con la comunicación estratégica, desarrollando conceptos, narrativas visuales y contenidos de la marca.</p>
+      <p>Mi búsqueda creativa nace de la curiosidad, la observación y la experimentación. Pienso el diseño como un punto de encuentro entre la sensibilidad artística y el pensamiento conceptual.</p>
       <div class="cols">
-        <div><h3 class="mono">Servicios</h3><ul><li>Branding</li><li>Identidad visual</li><li>Editorial</li><li>Packaging</li><li>Redes sociales</li></ul></div>
-        <div><h3 class="mono">Herramientas</h3><ul><li>Illustrator</li><li>Photoshop</li><li>InDesign</li><li>Figma</li></ul></div>
-        <div><h3 class="mono">Formación</h3><ul><li><span class="ph">Tu carrera, institución</span></li><li><span class="ph">Cursos</span></li></ul></div>
+        <div><h3 class="mono">Servicios</h3><ul><li>Branding</li><li>Editorial</li><li>Packaging Design</li><li>Social Media Design</li><li>Visual Identity</li></ul></div>
+        <div><h3 class="mono">Herramientas</h3><ul><li>Adobe Photoshop</li><li>Adobe Illustrator</li><li>Figma</li><li>CapCut</li></ul></div>
+        <div><h3 class="mono">Formación</h3><ul><li>Diseño Gráfico</li><li>FADU · UBA</li></ul></div>
       </div>
     </div>
   </section>
 
   <section class="contact g" id="contact">
-    <p class="lbl mono">Escribime</p>
-    <span class="mail" id="mail"><span class="ph">hola@tunombre.com</span></span>
+    <p class="lbl mono">Contact me on</p>
+    <span class="mail" id="mail">tamiov2000@gmail.com</span>
     <div class="row">
       <button class="btn" id="copy" type="button">Copiar mail</button>
-      <a href="https://www.instagram.com/" target="_blank" rel="noopener"><span class="ph">Instagram</span> ↗</a>
-      <a href="https://www.behance.net/" target="_blank" rel="noopener"><span class="ph">Behance</span> ↗</a>
-      <a href="https://www.linkedin.com/" target="_blank" rel="noopener"><span class="ph">LinkedIn</span> ↗</a>
+      <a href="mailto:tamiov2000@gmail.com">Enviar mail ↗</a>
     </div>
   </section>
-  <footer class="g mono"><span>© 2026 <span class="ph">Tu Nombre</span></span><span>Lo resaltado en violeta se reemplaza con tu contenido</span></footer>
+  <footer class="g mono"><span>© 2026 Tamara Ovejero</span><span>Diseño gráfico · Buenos Aires</span></footer>
 </main>
 
 <main id="project" class="g" hidden></main>
 
 <script>
 (function(){
-/* Tus proyectos van acá. "img" y "gal" se completan con tus imágenes. */
+/* Proyectos: cada imagen es [archivo, ancho, alto]. La primera es la CARATULA. */
 const P=[
- {id:"proyecto-1",t:"Proyecto uno",cat:"Branding",y:2025,cli:"Cliente",rol:"Identidad visual",c:["#2E6FD8","#F2C230"]},
- {id:"proyecto-2",t:"Proyecto dos",cat:"Branding",y:2025,cli:"Cliente",rol:"Logo y papelería",c:["#E0483A","#F4E9D8"]},
- {id:"proyecto-3",t:"Proyecto tres",cat:"Branding",y:2024,cli:"Cliente",rol:"Packaging",c:["#1E8A5C","#F6D6E4"]},
- {id:"proyecto-4",t:"Proyecto cuatro",cat:"Editorial",y:2024,cli:"Cliente",rol:"Diseño editorial",c:["#D9D4C7","#222222"]},
- {id:"proyecto-5",t:"Proyecto cinco",cat:"Editorial",y:2023,cli:"Proyecto personal",rol:"Fanzine",c:["#F06BAA","#2B2B8C"]},
- {id:"proyecto-6",t:"Proyecto seis",cat:"Redes sociales",y:2025,cli:"Cliente",rol:"Contenido y dirección de arte",c:["#4AB3C9","#F5F0E6"]},
- {id:"proyecto-7",t:"Proyecto siete",cat:"Redes sociales",y:2024,cli:"Cliente",rol:"Piezas para Instagram",c:["#8C3B2E","#E9B872"]}
+ {id:"ciudad-morgana",t:"Ciudad Morgana",cat:"Branding",tipo:"Event Branding",ctx:"Proyecto realizado en FADU",
+  txt:"Construcción de identidad visual para un evento que reúne arquitectura, diseño y metaverso.",
+  img:[["caratula",949,1658],["01",1672,941],["02",1536,1024],["03",1541,1021],["04",2000,1414],["05",1536,1024],["06",1536,1024],["07",1536,1024]]},
+ {id:"el-cine-antes-del-cine",t:"El cine antes del cine",cat:"Editorial",tipo:"Diseño editorial",ctx:"",
+  txt:"Proyecto editorial que explora la relación entre el diseño gráfico y el cine, desde las secuencias de títulos hasta la construcción de universos visuales. Inspirado en el trabajo de Annie Atkins, Saul Bass y Kyle Cooper. El proyecto recupera recursos de la gráfica cinematográfica a través de la tipografía, las texturas, el color y la composición, construyendo una identidad editorial con una estética analógica y nostálgica.",
+  img:[["caratula",1492,1054],["01",1536,1024],["02",1024,1536],["03",1536,1024],["04",1536,1024]]},
+ {id:"caligo",t:"Caligo",cat:"Narrativa visual",tipo:"Serie de composiciones gráficas",ctx:"",
+  txt:"Una serie de cinco composiciones gráficas que exploran el imaginario de una isla perdida. A través de la superposición de imágenes, texturas, ilustraciones y recursos tipográficos, se construye un universo visual que oscila entre lo real y lo imaginario, evocando el misterio, la memoria y el descubrimiento.",
+  img:[["caratula",1414,2000],["01",1337,1176],["02",941,1672],["03",1679,937],["04",1254,1254],["05",1135,1386],["06",1414,2000],["07",1414,2000]]}
 ];
 const $=s=>document.querySelector(s);
-const img=(p,k,label)=>`<div class="fake" style="background:linear-gradient(${135+k*40}deg,${p.c[k%2]},${p.c[(k+1)%2]})">${label||p.t}</div>`;
+const src=(p,f)=>`img/${p.id}/${f}.jpg`;
 
-/* Tira en movimiento (se duplica para que el loop no corte) */
-const tiles=P.map(p=>`<a class="tile" href="#p-${p.id}" aria-label="${p.t}">${img(p,0)}</a>`).join("");
+/* Tira: las carátulas, repetidas hasta llenar el ancho y duplicadas para que el loop no corte */
+let set=[];while(set.length<8)set=set.concat(P);
+const tiles=set.map(p=>`<a class="tile" href="#p-${p.id}"><div class="im"><img src="${src(p,"caratula")}" alt="${p.t}" loading="lazy"></div><span>${p.cat}</span></a>`).join("");
 $("#track").innerHTML=tiles+tiles.replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ');
 
 /* Categorías */
 const cats=[...new Set(P.map(p=>p.cat))];
-$("#cats").innerHTML=cats.map(c=>{const l=P.filter(p=>p.cat===c);
-  return `<details class="cat"><summary>${c}<small>${String(l.length).padStart(2,"0")}</small></summary><ul>${
-    l.map(p=>`<li><a href="#p-${p.id}">${p.t}<span>${p.y}</span><i>→</i></a></li>`).join("")}</ul></details>`}).join("");
+$("#cats").innerHTML=cats.map((c,n)=>{const l=P.filter(p=>p.cat===c);
+  return `<details class="cat"><summary>${c}<small>${String(n+1).padStart(2,"0")}</small></summary><ul>${
+    l.map(p=>`<li><a href="#p-${p.id}"><img src="${src(p,"caratula")}" alt="" loading="lazy"><span>${p.t}<small>${p.tipo}</small></span><i>→</i></a></li>`).join("")}</ul></details>`}).join("");
 
 function renderProject(p){
   const i=P.indexOf(p),nx=P[(i+1)%P.length];
+  const meta=[["Categoría",p.cat],["Tipo",p.tipo],["Contexto",p.ctx]].filter(m=>m[1]);
+  const gal=p.img.map(([f,w,h],k)=>`<figure class="${(w/h>1.25||k===0&&w/h>1)?"w":""}"><img src="${src(p,f)}" width="${w}" height="${h}" alt="${p.t}, imagen ${k+1}" ${k>1?'loading="lazy"':''}></figure>`).join("");
   $("#project").innerHTML=`<div class="p-wrap">
     <a class="p-back mono" href="#works">← works</a>
-    <h1 class="p-title">${p.t}</h1>
-    <dl class="p-meta mono"><div><dt>Cliente</dt><dd>${p.cli}</dd></div><div><dt>Año</dt><dd>${p.y}</dd></div><div><dt>Categoría</dt><dd>${p.cat}</dd></div><div><dt>Rol</dt><dd>${p.rol}</dd></div></dl>
-    <div class="p-text"><p><span class="ph">Contá en dos o tres líneas cuál era el desafío, qué propusiste y cómo quedó.</span></p></div>
-    <div class="p-gal"><div class="im wide">${img(p,0,"imagen principal")}</div><div class="im">${img(p,1,"imagen 2")}</div><div class="im">${img(p,2,"imagen 3")}</div><div class="im wide">${img(p,3,"imagen 4")}</div></div>
-    <a class="p-next" href="#p-${nx.id}"><small class="mono">Siguiente →</small><strong>${nx.t}</strong></a></div>`;
+    <div class="p-head"><h1 class="p-title">${p.t}</h1><p class="p-text">${p.txt}</p></div>
+    <dl class="p-meta mono">${meta.map(m=>`<div><dt>${m[0]}</dt><dd>${m[1]}</dd></div>`).join("")}</dl>
+    <div class="p-gal">${gal}</div>
+    <a class="p-next" href="#p-${nx.id}"><small class="mono">Siguiente proyecto →</small><strong>${nx.t}</strong></a></div>`;
 }
 function route(){
   const h=location.hash.slice(1),p=h.startsWith("p-")&&P.find(x=>x.id===h.slice(2));
-  if(p){$("#home").hidden=true;$("#project").hidden=false;renderProject(p);scrollTo(0,0);document.title=p.t+" · Porfolio";return}
-  const was=!$("#project").hidden;$("#home").hidden=false;$("#project").hidden=true;document.title="Porfolio · Diseño Gráfico";
+  if(p){$("#home").hidden=true;$("#project").hidden=false;renderProject(p);scrollTo(0,0);document.title=p.t+" · Tamara Ovejero";return}
+  const was=!$("#project").hidden;$("#home").hidden=false;$("#project").hidden=true;document.title="Tamara Ovejero · Diseño Gráfico";
   const el=h&&document.getElementById(h);
   if(el)(was?requestAnimationFrame(()=>el.scrollIntoView()):el.scrollIntoView());
   if(h==="works"){const d=document.querySelector(".cat");if(d)d.open=true}
@@ -214,7 +221,12 @@ function route(){
 $("#copy").addEventListener("click",()=>{const b=$("#copy"),t=$("#mail").textContent.trim();
   const sel=()=>{const r=document.createRange();r.selectNodeContents($("#mail"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Seleccionado"};
   try{navigator.clipboard.writeText(t).then(()=>{b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar mail",1800)},sel)}catch(e){sel()}});
-addEventListener("hashchange",route);route();
+/* Si la portada es clara, poner HERO_CLARA=true: el menú se vuelve negro sobre ella */
+const HERO_CLARA=false;
+const bar=$(".bar"),hero=$(".hero");
+const tone=()=>{const r=hero.getBoundingClientRect();bar.classList.toggle("on-light",HERO_CLARA&&!$("#home").hidden&&r.bottom>40)};
+addEventListener("scroll",tone,{passive:true});addEventListener("resize",tone);
+addEventListener("hashchange",()=>{route();tone()});route();tone();
 })();
 </script>
 </body>
